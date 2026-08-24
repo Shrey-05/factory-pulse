@@ -1,0 +1,7 @@
+sku,lines,otif_lines,on_time_lines,promised,shipped,slip_days,shortfall,otif,on_time_rate,fill_rate,avg_slip_days,lifecycle_phase,status
+HP-256-BLK,16,12,12,75849,73350,14,2499,0.75,0.75,0.9671,0.88,NPI,AT RISK
+HA-128-SLV,24,18,18,115034,111554,14,3480,0.75,0.75,0.9697,0.58,Ramp,AT RISK
+HA-256-SLV,16,12,12,79500,77485,13,2015,0.75,0.75,0.9747,0.81,Ramp,PASS
+HP-512-BLK,8,7,7,38597,37970,1,627,0.875,0.875,0.9838,0.12,NPI,PASS
+OB2-BLK,8,8,8,98448,97341,0,1107,1.0,1.0,0.9888,0.0,Mature,PASS
+OB2-WHT,8,8,8,114923,114185,0,738,1.0,1.0,0.9936,0.0,Mature,PASS

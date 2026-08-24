@@ -1,0 +1,4 @@
+partner_id,partner_name,site,region,lines,skus_qualified,fpy,dppm,otif,fill_rate,avg_slip_days,avg_utilisation,peak_utilisation,peak_week,planned_units,capa_on_time_rate,score,grade,flags
+OEM-101,Zhengcheng Precision,Zhengzhou,CN,4,4,0.9498,50158,0.875,0.983,0.19,0.9524,1.0,2026-W14,273488,1.0,0.9503,A,OTIF 87.5% below 95% target | loaded at 95% - no recovery headroom
+OEM-103,Ben Cat Assembly,Binh Duong,VN,3,3,0.9602,39757,1.0,0.9918,0.0,0.8078,0.8304,2026-W12,361003,0.25,0.8875,B,CAPA closure running past 30 days
+OEM-102,Vidhata Electronics,Sriperumbudur,IN,4,3,0.9056,94414,0.5417,0.9498,1.5,0.2933,0.3632,2026-W14,62923,0.3636,0.6937,D,FPY 90.6% below 95% target | OTIF 54.2% below 95% target | under-loaded at 29% - qualification at risk | CAPA closure running past 30 days

@@ -1,0 +1,4 @@
+program,current_phase,phase_state,readiness_index,status,planned_launch,exposed_launch,slip_days,open_exit_criteria,weekly_capacity_ceiling,peak_weekly_demand,risks
+Halo Pro,PVT,IN PROGRESS,0.7202,AMBER,2026-05-04,2026-05-18,14,37,83834,28062,17 open exit criteria at PVT | PVT build at 39% of planned quantity | 14 day schedule slip carried into the gate | FPY 92.2% against a 93.0% gate requirement
+Halo Air,MP-Dual,IN PROGRESS,0.7395,AMBER,2026-03-16,2026-04-13,28,8,160979,30117,8 open exit criteria at MP-Dual | MP-Dual build at 52% of planned quantity | 28 day schedule slip carried into the gate | FPY 93.4% against a 95.0% gate requirement
+Orbit Buds 2,MP,COMPLETE,0.9995,GREEN,2025-09-15,2025-09-15,0,0,111716,46389,FPY 96.7% against a 97.0% gate requirement

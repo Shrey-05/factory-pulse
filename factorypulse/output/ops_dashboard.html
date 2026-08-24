@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FactoryPulse - Weekly Operations Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#d7dee1; --surface:#eef2f3; --surface-2:#e3e9eb;
+  --ink:#0f232d; --ink-soft:#415966; --rule:#9fb0b7;
+  --oxide:#b3541e; --go:#1f6f5c; --warn:#bd8412; --alert:#9e2b25;
+  --grid:rgba(15,35,45,.08);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; padding:32px 20px 64px; background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,Segoe UI,sans-serif;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.sheet{max-width:1180px;margin:0 auto}
+h1,h2,h3,.stamp,.gate-name{font-family:"Barlow Condensed","IBM Plex Sans",sans-serif;
+  text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+h1{font-size:clamp(30px,6vw,54px);line-height:.98;margin:0 0 4px}
+h2{font-size:22px;margin:0 0 12px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.mono,td.num,.kpi-val,.tag{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+.traveler{border:2px solid var(--ink);background:var(--surface);padding:20px 22px;margin-bottom:26px}
+.traveler .meta{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:12px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-soft)}
+.traveler .meta b{color:var(--ink);font-weight:600}
+
+section{margin:34px 0}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+p.note{max-width:74ch;font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0 0 16px}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:2px;
+  background:var(--ink);border:2px solid var(--ink)}
+.kpi{background:var(--surface);padding:14px 16px}
+.kpi-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.kpi-val{font-size:29px;font-weight:600;line-height:1.15;margin-top:4px}
+.kpi-sub{font-size:11px;color:var(--ink-soft);font-family:"IBM Plex Mono",monospace}
+.kpi.miss{background:#f5e2df}.kpi.pass{background:#e2eee8}
+
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface)}
+th{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.05em;
+  font-size:13px;text-align:left;padding:7px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.num,th.num{text-align:right;font-size:12.5px}
+tbody tr:nth-child(even) td{background:var(--surface-2)}
+
+.grid-wrap{overflow-x:auto;border:2px solid var(--ink);background:var(--surface)}
+.cov{border-collapse:collapse;min-width:760px}
+.cov th{font-size:12px;padding:6px 8px}
+.cov td{padding:0;border-bottom:1px solid var(--rule)}
+.cov td.lbl{padding:6px 10px;font-family:"IBM Plex Mono",monospace;font-size:12px;white-space:nowrap}
+.cell{position:relative;height:46px;width:100%;background:#fff;border-left:1px solid var(--rule)}
+.fill{position:absolute;bottom:0;left:0;right:0}
+.fill.ok{background:#cfe3db}.fill.mat{background:#e8cdbd}.fill.cap{background:#e6dcc0}
+.cell .pct{position:absolute;top:4px;left:6px;font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;color:var(--ink)}
+.cell .cut{position:absolute;bottom:3px;left:6px;font-family:"IBM Plex Mono",monospace;
+  font-size:9.5px;letter-spacing:.02em;color:var(--oxide)}
+.cell.short::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--oxide)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--ink-soft)}
+.swatch{display:inline-block;width:12px;height:12px;margin-right:6px;border:1px solid var(--rule)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+.card{border:2px solid var(--ink);background:var(--surface);padding:16px 18px}
+.card header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.grade{font-family:"Barlow Condensed",sans-serif;font-size:40px;line-height:.8;font-weight:700;
+  border:2px solid var(--ink);padding:6px 12px}
+.grade.A{background:var(--go);color:#fff;border-color:var(--go)}
+.grade.B{background:var(--surface-2)}
+.grade.C{background:#f2e3c4;border-color:var(--warn)}
+.grade.D{background:var(--alert);color:#fff;border-color:var(--alert)}
+.bar{height:7px;background:var(--surface-2);border:1px solid var(--rule);margin-top:3px}
+.bar span{display:block;height:100%;background:var(--ink)}
+.sub{font-size:11.5px;font-family:"IBM Plex Mono",monospace;color:var(--ink-soft);margin-top:9px}
+.flags{margin:12px 0 0;padding-left:16px;font-size:12.5px;line-height:1.5}
+.flags li{margin-bottom:3px}
+
+.gates{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);background:var(--surface)}
+.gate{flex:1 1 150px;padding:12px 14px;border-right:1px solid var(--rule)}
+.gate:last-child{border-right:none}
+.gate-seq{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-soft)}
+.gate-name{font-size:19px;margin:2px 0 6px}
+.gate.done{background:#e2eee8}.gate.wip{background:#f7efd9}.gate.todo{background:var(--surface-2)}
+.gate dl{margin:0;font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.6;color:var(--ink-soft)}
+.gate dl b{color:var(--ink)}
+
+.tag{display:inline-block;padding:1px 7px;border:1px solid currentColor;font-size:11px;
+  text-transform:uppercase;letter-spacing:.06em}
+.tag.HIGH,.tag.RED,.tag.MISS,.tag.D{color:var(--alert)}
+.tag.MEDIUM,.tag.AMBER{color:var(--warn)}
+.tag.LOW,.tag.GREEN,.tag.PASS{color:var(--go)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--rule);
+  font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-soft)}
+@media (max-width:640px){body{padding:18px 12px 48px}.traveler{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="sheet">
+
+<div class="traveler">
+  <div class="eyebrow">Manufacturing operations control tower</div>
+  <h1>Weekly operations review</h1>
+  <div class="meta">
+    <span>horizon <b>2026-W10 &rarr; 2026-W17</b></span>
+    <span>skus <b>6</b></span>
+    <span>programs <b>3</b></span>
+    <span>partners <b>3</b></span>
+    <span>planned build <b>697,414</b></span>
+    <span>issued <b>2026-08-24</b></span>
+  </div>
+</div>
+
+<section>
+  <div class="kpis"><div class="kpi miss"><div class="kpi-label">Demand coverage</div><div class="kpi-val">92.9%</div><div class="kpi-sub">target 95%</div></div><div class="kpi pass"><div class="kpi-label">Commit coverage</div><div class="kpi-val">124.2%</div><div class="kpi-sub">target 100%</div></div><div class="kpi miss"><div class="kpi-label">On time in full</div><div class="kpi-val">81.2%</div><div class="kpi-sub">target 95%</div></div><div class="kpi pass"><div class="kpi-label">Fill rate</div><div class="kpi-val">98.0%</div><div class="kpi-sub">target 97%</div></div><div class="kpi miss"><div class="kpi-label">Network FPY</div><div class="kpi-val">94.5%</div><div class="kpi-sub">target 95%</div></div><div class="kpi "><div class="kpi-label">Backlog out</div><div class="kpi-val">53,310</div><div class="kpi-sub">$53,066,840 at std cost</div></div></div>
+</section>
+
+<section>
+  <div class="eyebrow">Signature view</div>
+  <h2>Demand coverage, stamped with the binding constraint</h2>
+  <p class="note">Each cell is one SKU in one week. Fill height is the share of demand the
+  committed plan covers; the stamp underneath names what stopped the rest. A plan without
+  this field is a number nobody can act on.</p>
+  <div class="grid-wrap"><table class="cov"><thead><tr><th>SKU</th><th class="num">W10</th><th class="num">W11</th><th class="num">W12</th><th class="num">W13</th><th class="num">W14</th><th class="num">W15</th><th class="num">W16</th><th class="num">W17</th></tr></thead><tbody><tr><td class="lbl">HA-128-SLV<br><span style="color:var(--ink-soft)">Halo Air</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:98%"></div><span class="pct">98%</span><span class="cut">DISP-5P8</span></div></td><td><div class="cell short"><div class="fill mat" style="height:89%"></div><span class="pct">89%</span><span class="cut">BATT-4400</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:10%"></div><span class="pct">10%</span><span class="cut">BATT-4400</span></div></td><td><div class="cell"><div class="fill mat" style="height:100%"></div><span class="pct">100%</span><span class="cut">BATT-4400</span></div></td></tr><tr><td class="lbl">HA-256-SLV<br><span style="color:var(--ink-soft)">Halo Air</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:22%"></div><span class="pct">22%</span><span class="cut">BATT-4400</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:0%"></div><span class="pct">0%</span><span class="cut">BATT-4400</span></div></td></tr><tr><td class="lbl">HP-256-BLK<br><span style="color:var(--ink-soft)">Halo Pro</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:81%"></div><span class="pct">81%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell short"><div class="fill mat" style="height:97%"></div><span class="pct">97%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell short"><div class="fill mat" style="height:38%"></div><span class="pct">38%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell"><div class="fill mat" style="height:100%"></div><span class="pct">100%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell short"><div class="fill mat" style="height:19%"></div><span class="pct">19%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell"><div class="fill mat" style="height:100%"></div><span class="pct">100%</span><span class="cut">SOC-A19</span></div></td></tr><tr><td class="lbl">HP-512-BLK<br><span style="color:var(--ink-soft)">Halo Pro</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:0%"></div><span class="pct">0%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:0%"></div><span class="pct">0%</span><span class="cut">SOC-A19</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell short"><div class="fill mat" style="height:0%"></div><span class="pct">0%</span><span class="cut">SOC-A19</span></div></td></tr><tr><td class="lbl">OB2-BLK<br><span style="color:var(--ink-soft)">Orbit Buds 2</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td></tr><tr><td class="lbl">OB2-WHT<br><span style="color:var(--ink-soft)">Orbit Buds 2</span></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td><td><div class="cell"><div class="fill ok" style="height:100%"></div><span class="pct">100%</span></div></td></tr></tbody></table></div>
+  <div class="legend">
+    <span><i class="swatch" style="background:#cfe3db"></i>demand met</span>
+    <span><i class="swatch" style="background:#e8cdbd"></i>cut by material</span>
+    <span><i class="swatch" style="background:#e6dcc0"></i>cut by capacity</span>
+    <span><i class="swatch" style="background:var(--oxide);height:3px;margin-bottom:3px"></i>shortfall week</span>
+  </div>
+</section>
+
+<section>
+  <div class="eyebrow">Input plan</div>
+  <h2>What is holding the plan back</h2>
+  <table><thead><tr><th>Binding constraint</th><th class="num">SKU-weeks</th>
+  <th class="num">Units short</th></tr></thead><tbody><tr><td class='mono'>material:SOC-A19</td><td class='num'>9</td><td class='num'>90,158</td></tr><tr><td class='mono'>material:BATT-4400</td><td class='num'>5</td><td class='num'>52,090</td></tr><tr><td class='mono'>material:DISP-5P8</td><td class='num'>1</td><td class='num'>315</td></tr><tr><td class='mono'>demand</td><td class='num'>33</td><td class='num'>0</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="eyebrow">Production capacity</div>
+  <h2>Line loading across the network</h2>
+  <table><thead><tr><th>Partner</th><th>Site</th><th class="num">Avg load</th>
+  <th class="num">Peak</th><th>Peak week</th><th class="num">Planned units</th></tr></thead>
+  <tbody><tr><td>Zhengcheng Precision</td><td>Zhengzhou</td><td class='num'>95%</td><td class='num'>100%</td><td class='mono'>2026-W14</td><td class='num'>273,488</td></tr><tr><td>Ben Cat Assembly</td><td>Binh Duong</td><td class='num'>81%</td><td class='num'>83%</td><td class='mono'>2026-W12</td><td class='num'>361,003</td></tr><tr><td>Vidhata Electronics</td><td>Sriperumbudur</td><td class='num'>29%</td><td class='num'>36%</td><td class='mono'>2026-W14</td><td class='num'>62,923</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="eyebrow">New product launches</div>
+  <h2>Production readiness by gate</h2>
+  <p class="note">EVT, DVT, PVT and MP run in sequence, so the numbering is the schedule.
+  A gate is only closed when its exit criteria are closed, not when its dates pass.</p>
+  <div style="margin-bottom:22px"><div class="eyebrow">Halo Pro &mdash; readiness 0.72 <span class="tag AMBER">AMBER</span> &mdash; launch 2026-05-04 &rarr; exposed 2026-05-18</div><div class="gates"><div class="gate done"><div class="gate-seq">01 / 04</div><div class="gate-name">EVT</div><dl><div>state <b>Complete</b></div><div>exit criteria <b>24/24</b></div><div>build <b>96%</b> of 600</div><div>slip <b>5d</b></div></dl></div><div class="gate done"><div class="gate-seq">02 / 04</div><div class="gate-name">DVT</div><dl><div>state <b>Complete</b></div><div>exit criteria <b>26/31</b></div><div>build <b>87%</b> of 2,500</div><div>slip <b>14d</b></div></dl></div><div class="gate wip"><div class="gate-seq">03 / 04</div><div class="gate-name">PVT</div><dl><div>state <b>In Progress</b></div><div>exit criteria <b>11/28</b></div><div>build <b>39%</b> of 8,000</div><div>slip <b>10d</b></div></dl></div><div class="gate todo"><div class="gate-seq">04 / 04</div><div class="gate-name">MP</div><dl><div>state <b>Not Started</b></div><div>exit criteria <b>3/18</b></div><div>build <b>0%</b> of 24,000</div><div>slip <b>0d</b></div></dl></div></div><ul class="flags"><li>17 open exit criteria at PVT</li><li>PVT build at 39% of planned quantity</li><li>14 day schedule slip carried into the gate</li><li>FPY 92.2% against a 93.0% gate requirement</li></ul></div><div style="margin-bottom:22px"><div class="eyebrow">Halo Air &mdash; readiness 0.74 <span class="tag AMBER">AMBER</span> &mdash; launch 2026-03-16 &rarr; exposed 2026-04-13</div><div class="gates"><div class="gate done"><div class="gate-seq">01 / 03</div><div class="gate-name">PVT</div><dl><div>state <b>Complete</b></div><div>exit criteria <b>26/26</b></div><div>build <b>102%</b> of 6,000</div><div>slip <b>0d</b></div></dl></div><div class="gate done"><div class="gate-seq">02 / 03</div><div class="gate-name">MP</div><dl><div>state <b>Complete</b></div><div>exit criteria <b>20/20</b></div><div>build <b>104%</b> of 40,000</div><div>slip <b>0d</b></div></dl></div><div class="gate wip"><div class="gate-seq">03 / 03</div><div class="gate-name">MP-Dual</div><dl><div>state <b>In Progress</b></div><div>exit criteria <b>14/22</b></div><div>build <b>52%</b> of 18,000</div><div>slip <b>28d</b></div></dl></div></div><ul class="flags"><li>8 open exit criteria at MP-Dual</li><li>MP-Dual build at 52% of planned quantity</li><li>28 day schedule slip carried into the gate</li><li>FPY 93.4% against a 95.0% gate requirement</li></ul></div><div style="margin-bottom:22px"><div class="eyebrow">Orbit Buds 2 &mdash; readiness 1.00 <span class="tag GREEN">GREEN</span> &mdash; launch 2025-09-15 &rarr; exposed 2025-09-15</div><div class="gates"><div class="gate done"><div class="gate-seq">01 / 01</div><div class="gate-name">MP</div><dl><div>state <b>Complete</b></div><div>exit criteria <b>20/20</b></div><div>build <b>103%</b> of 120,000</div><div>slip <b>0d</b></div></dl></div></div><ul class="flags"><li>FPY 96.7% against a 97.0% gate requirement</li></ul></div>
+</section>
+
+<section>
+  <div class="eyebrow">Manufacturing partners</div>
+  <h2>OEM scorecards</h2>
+  <div class="cards"><div class="card"><header><div><h3 style="margin:0;font-size:19px">Zhengcheng Precision</h3><div class="sub">Zhengzhou, CN &middot; 4 lines &middot; 4 SKUs qualified</div></div><div class="grade A">A</div></header><div class="sub">FPY 95.0% &middot; 50,158 DPPM &middot; OTIF 87.5% &middot; load 95% &middot; 273,488 units planned</div><div style="margin-top:7px"><div class="kpi-label">quality <span class="mono">1.00</span></div><div class="bar"><span style="width:100%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">delivery <span class="mono">0.92</span></div><div class="bar"><span style="width:92%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">capacity <span class="mono">0.87</span></div><div class="bar"><span style="width:87%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">responsiveness <span class="mono">1.00</span></div><div class="bar"><span style="width:100%"></span></div></div><ul class="flags"><li>OTIF 87.5% below 95% target</li><li>loaded at 95% - no recovery headroom</li></ul></div><div class="card"><header><div><h3 style="margin:0;font-size:19px">Ben Cat Assembly</h3><div class="sub">Binh Duong, VN &middot; 3 lines &middot; 3 SKUs qualified</div></div><div class="grade B">B</div></header><div class="sub">FPY 96.0% &middot; 39,757 DPPM &middot; OTIF 100.0% &middot; load 81% &middot; 361,003 units planned</div><div style="margin-top:7px"><div class="kpi-label">quality <span class="mono">1.00</span></div><div class="bar"><span style="width:100%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">delivery <span class="mono">1.00</span></div><div class="bar"><span style="width:100%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">capacity <span class="mono">1.00</span></div><div class="bar"><span style="width:100%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">responsiveness <span class="mono">0.25</span></div><div class="bar"><span style="width:25%"></span></div></div><ul class="flags"><li>CAPA closure running past 30 days</li></ul></div><div class="card"><header><div><h3 style="margin:0;font-size:19px">Vidhata Electronics</h3><div class="sub">Sriperumbudur, IN &middot; 4 lines &middot; 3 SKUs qualified</div></div><div class="grade D">D</div></header><div class="sub">FPY 90.6% &middot; 94,414 DPPM &middot; OTIF 54.2% &middot; load 29% &middot; 62,923 units planned</div><div style="margin-top:7px"><div class="kpi-label">quality <span class="mono">0.95</span></div><div class="bar"><span style="width:95%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">delivery <span class="mono">0.57</span></div><div class="bar"><span style="width:57%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">capacity <span class="mono">0.67</span></div><div class="bar"><span style="width:67%"></span></div></div><div style="margin-top:7px"><div class="kpi-label">responsiveness <span class="mono">0.36</span></div><div class="bar"><span style="width:36%"></span></div></div><ul class="flags"><li>FPY 90.6% below 95% target</li><li>OTIF 54.2% below 95% target</li><li>under-loaded at 29% - qualification at risk</li><li>CAPA closure running past 30 days</li></ul></div></div>
+</section>
+
+<section>
+  <div class="eyebrow">Availability and delivery timelines</div>
+  <h2>Did it arrive on time, and was there enough of it</h2>
+  <table><thead><tr><th>SKU</th><th>Phase</th><th class="num">Promised</th>
+  <th class="num">Shipped</th><th class="num">Fill</th><th class="num">OTIF</th>
+  <th class="num">Avg slip</th><th>Status</th></tr></thead><tbody><tr><td class='mono'>HP-256-BLK</td><td>NPI</td><td class='num'>75,849</td><td class='num'>73,350</td><td class='num'>96.7%</td><td class='num'>75%</td><td class='num'>0.9d</td><td><span class='tag HIGH'>AT RISK</span></td></tr><tr><td class='mono'>HA-128-SLV</td><td>Ramp</td><td class='num'>115,034</td><td class='num'>111,554</td><td class='num'>97.0%</td><td class='num'>75%</td><td class='num'>0.6d</td><td><span class='tag HIGH'>AT RISK</span></td></tr><tr><td class='mono'>HA-256-SLV</td><td>Ramp</td><td class='num'>79,500</td><td class='num'>77,485</td><td class='num'>97.5%</td><td class='num'>75%</td><td class='num'>0.8d</td><td><span class='tag PASS'>PASS</span></td></tr><tr><td class='mono'>HP-512-BLK</td><td>NPI</td><td class='num'>38,597</td><td class='num'>37,970</td><td class='num'>98.4%</td><td class='num'>88%</td><td class='num'>0.1d</td><td><span class='tag PASS'>PASS</span></td></tr><tr><td class='mono'>OB2-BLK</td><td>Mature</td><td class='num'>98,448</td><td class='num'>97,341</td><td class='num'>98.9%</td><td class='num'>100%</td><td class='num'>0.0d</td><td><span class='tag PASS'>PASS</span></td></tr><tr><td class='mono'>OB2-WHT</td><td>Mature</td><td class='num'>114,923</td><td class='num'>114,185</td><td class='num'>99.4%</td><td class='num'>100%</td><td class='num'>0.0d</td><td><span class='tag PASS'>PASS</span></td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="eyebrow">Supply chain design</div>
+  <h2>Structural risk register</h2>
+  <table><thead><tr><th>Component</th><th class="num">Sources</th><th class="num">Lead time</th>
+  <th class="num">Coverage</th><th>Risk</th><th>Drivers</th></tr></thead>
+  <tbody><tr><td class='mono'>SOC-A19</td><td class='num'>1</td><td class='num'>84d</td><td class='num'>1.00</td><td><span class='tag HIGH'>HIGH</span></td><td>single qualified source; 84-day lead time; lead time exceeds the planning horizon; all volume in TW; constrained the plan in 9 SKU-weeks</td></tr><tr><td class='mono'>DISP-5P8</td><td class='num'>1</td><td class='num'>49d</td><td class='num'>1.08</td><td><span class='tag HIGH'>HIGH</span></td><td>single qualified source; all volume in CN; constrained the plan in 1 SKU-weeks</td></tr><tr><td class='mono'>ACOUS-D2</td><td class='num'>1</td><td class='num'>45d</td><td class='num'>1.05</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>single qualified source; all volume in CN</td></tr><tr><td class='mono'>BATT-90</td><td class='num'>1</td><td class='num'>28d</td><td class='num'>1.11</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>single qualified source; all volume in CN</td></tr><tr><td class='mono'>CHG-CASE</td><td class='num'>1</td><td class='num'>30d</td><td class='num'>1.15</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>single qualified source; all volume in CN</td></tr><tr><td class='mono'>CAM-48M</td><td class='num'>2</td><td class='num'>63d</td><td class='num'>1.06</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>63-day lead time; lead time exceeds the planning horizon; concentration HHI 0.5444</td></tr><tr><td class='mono'>SOC-A17</td><td class='num'>2</td><td class='num'>70d</td><td class='num'>1.11</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>70-day lead time; lead time exceeds the planning horizon; concentration HHI 0.5445</td></tr><tr><td class='mono'>BATT-4400</td><td class='num'>2</td><td class='num'>35d</td><td class='num'>1.00</td><td><span class='tag LOW'>LOW</span></td><td>concentration HHI 0.5439; constrained the plan in 5 SKU-weeks</td></tr></tbody></table>
+</section>
+
+<section>
+  <div class="eyebrow">Decisions</div>
+  <h2>Action register</h2>
+  <table><thead><tr><th>ID</th><th>Severity</th><th>Area</th><th>Subject</th>
+  <th>Action</th></tr></thead><tbody><tr><td class='mono'>ACT-01</td><td><span class='tag HIGH'>HIGH</span></td><td>Production plan</td><td>Horizon coverage</td><td>Escalate the constrained commodities and re-cut the input plan<div class='sub'>Plan covers 92.9% of demand against a 95% target; 53,310 units of backlog carried out of the horizon.</div></td></tr><tr><td class='mono'>ACT-02</td><td><span class='tag HIGH'>HIGH</span></td><td>Commit risk</td><td>Halo Pro</td><td>Re-phase the channel commitment or pull in component supply<div class='sub'>Planned build covers 89.8% of hard channel commitments; $38,470,336 at risk.</div></td></tr><tr><td class='mono'>ACT-03</td><td><span class='tag HIGH'>HIGH</span></td><td>Second source</td><td>HP-512-BLK</td><td>Open a second-source qualification build for HP-512-BLK<div class='sub'>HP-512-BLK is qualified at OEM-101 only. A line-down event at that site stops the SKU outright.</div></td></tr><tr><td class='mono'>ACT-04</td><td><span class='tag HIGH'>HIGH</span></td><td>Second source</td><td>OB2-BLK</td><td>Open a second-source qualification build for OB2-BLK<div class='sub'>OB2-BLK is qualified at OEM-103 only. A line-down event at that site stops the SKU outright.</div></td></tr><tr><td class='mono'>ACT-05</td><td><span class='tag HIGH'>HIGH</span></td><td>Second source</td><td>OB2-WHT</td><td>Open a second-source qualification build for OB2-WHT<div class='sub'>OB2-WHT is qualified at OEM-103 only. A line-down event at that site stops the SKU outright.</div></td></tr><tr><td class='mono'>ACT-06</td><td><span class='tag HIGH'>HIGH</span></td><td>Capacity</td><td>Zhengcheng Precision (Zhengzhou)</td><td>Add a shift or shift mix to a lower-loaded qualified site<div class='sub'>Average load 95%, peaking at 100% in 2026-W14. Nothing left for recovery or upside.</div></td></tr><tr><td class='mono'>ACT-07</td><td><span class='tag HIGH'>HIGH</span></td><td>Quality</td><td>Vidhata Electronics (Sriperumbudur)</td><td>Hold weekly yield reviews until FPY clears target for 3 weeks<div class='sub'>FPY 90.6% against a 95% target, 94,414 DPPM.</div></td></tr><tr><td class='mono'>ACT-08</td><td><span class='tag HIGH'>HIGH</span></td><td>Supply chain design</td><td>SOC-A19</td><td>Qualify a second supplier for SOC-A19; until then hold 2 weeks of buffer<div class='sub'>single qualified source; 84-day lead time; lead time exceeds the planning horizon; all volume in TW; constrained the plan in 9 SKU-weeks</div></td></tr><tr><td class='mono'>ACT-09</td><td><span class='tag HIGH'>HIGH</span></td><td>Supply chain design</td><td>DISP-5P8</td><td>Qualify a second supplier for DISP-5P8; until then hold 2 weeks of buffer<div class='sub'>single qualified source; all volume in CN; constrained the plan in 1 SKU-weeks</div></td></tr><tr><td class='mono'>ACT-10</td><td><span class='tag HIGH'>HIGH</span></td><td>Delivery</td><td>Network OTIF</td><td>Root-cause the late lines by site and rebuild the ship calendar<div class='sub'>OTIF 81.2% against a 95% target across 80 shipment lines; 15 late.</div></td></tr><tr><td class='mono'>ACT-11</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>Launch readiness</td><td>Halo Pro - PVT</td><td>Hold a gate review before 2026-05-04; exposure is 14 days<div class='sub'>17 open exit criteria at PVT; PVT build at 39% of planned quantity; 14 day schedule slip carried into the gate; FPY 92.2% against a 93.0% gate requirement</div></td></tr><tr><td class='mono'>ACT-12</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>Launch readiness</td><td>Halo Air - MP-Dual</td><td>Hold a gate review before 2026-03-16; exposure is 28 days<div class='sub'>8 open exit criteria at MP-Dual; MP-Dual build at 52% of planned quantity; 28 day schedule slip carried into the gate; FPY 93.4% against a 95.0% gate requirement</div></td></tr><tr><td class='mono'>ACT-13</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>Qualification</td><td>Vidhata Electronics (Sriperumbudur)</td><td>Hold the dual-source volume floor and add one SKU qualification<div class='sub'>Only 29% loaded. Skills and tooling decay when a qualified line sits idle.</div></td></tr><tr><td class='mono'>ACT-14</td><td><span class='tag MEDIUM'>MEDIUM</span></td><td>Supply chain design</td><td>Region CN</td><td>Build a regional contingency plan for the top two commodities<div class='sub'>66% of committed component volume sits in one region.</div></td></tr></tbody></table>
+</section>
+
+<footer>FactoryPulse &middot; generated from 144 demand lines,
+136 supply commitments, 80 quality records and
+80 shipment lines &middot; no data leaves this machine.</footer>
+</div></body></html>

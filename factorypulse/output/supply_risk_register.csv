@@ -1,0 +1,12 @@
+component,qualified_sources,suppliers,regions,max_lead_time_days,hhi,committed_units,planned_consumption,coverage_ratio,skus_affected,weeks_binding,risk_score,risk_band,drivers
+SOC-A19,1,Kestrel Semiconductor,TW,84,1.0,136903,136903,1.0,2,9,1.0,HIGH,single qualified source | 84-day lead time | lead time exceeds the planning horizon | all volume in TW | constrained the plan in 9 SKU-weeks
+DISP-5P8,1,Sunrise Panel,CN,49,1.0,216286,199508,1.084,2,1,0.72,HIGH,single qualified source | all volume in CN | constrained the plan in 1 SKU-weeks
+ACOUS-D2,1,Aster Acoustics,CN,45,1.0,756812,722006,1.048,2,0,0.57,MEDIUM,single qualified source | all volume in CN
+BATT-90,1,Voltra Cells,CN,28,1.0,1200368,1083009,1.108,2,0,0.57,MEDIUM,single qualified source | all volume in CN
+CHG-CASE,1,Crestline Metalworks,CN,30,1.0,415868,361003,1.152,2,0,0.57,MEDIUM,single qualified source | all volume in CN
+CAM-48M,2,"Lumen Display, Optiq Imaging","JP, KR",63,0.5444,499866,473314,1.056,4,0,0.43,MEDIUM,63-day lead time | lead time exceeds the planning horizon | concentration HHI 0.5444
+SOC-A17,2,"Kestrel Semiconductor, Nandi Micro","KR, TW",70,0.5445,222451,199508,1.115,2,0,0.43,MEDIUM,70-day lead time | lead time exceeds the planning horizon | concentration HHI 0.5445
+BATT-4400,2,"Anvil Memory, Voltra Cells","CN, US",35,0.5439,336411,336411,1.0,4,5,0.23,LOW,concentration HHI 0.5439 | constrained the plan in 5 SKU-weeks
+DISP-6P1,2,"Lumen Display, Sunrise Panel","CN, KR",56,0.5438,149464,136903,1.092,2,0,0.08,LOW,concentration HHI 0.5438
+DRAM-8G,2,"Anvil Memory, Nandi Micro","KR, US",42,0.5455,425062,382049,1.113,4,0,0.08,LOW,concentration HHI 0.5455
+ENC-AL,2,"Bến Cát Tooling, Crestline Metalworks","CN, VN",21,0.5452,560508,336411,1.666,4,0,0.08,LOW,concentration HHI 0.5452

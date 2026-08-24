@@ -1,0 +1,4 @@
+partner_id,partner_name,site,region,lines,shifts_per_day,hours_per_shift,days_per_week,oee,labor_flex_pct,contract_end
+OEM-101,Zhengcheng Precision,Zhengzhou,CN,4,2,10,6,0.82,0.12,2027-12-31
+OEM-102,Vidhata Electronics,Sriperumbudur,IN,4,2,9,6,0.71,0.2,2028-06-30
+OEM-103,Ben Cat Assembly,Binh Duong,VN,3,2,10,6,0.78,0.15,2027-03-31

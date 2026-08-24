@@ -1,0 +1,70 @@
+week,sku,partner_id,partner_name,site,planned_units,line_seconds_used,cycle_time_sec,line_yield,allocation_reason
+2026-W10,HP-512-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,4440,208272.9,44.0,0.938,efficiency load
+2026-W10,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,849,44709.0,47.5,0.902,dual-source floor
+2026-W10,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,7641,331514.3,41.0,0.945,efficiency load
+2026-W10,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,1967,79485.5,37.5,0.928,dual-source floor
+2026-W10,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,7868,283346.6,34.5,0.958,efficiency load
+2026-W10,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,4106,158771.2,36.0,0.931,dual-source floor
+2026-W10,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,12319,422585.2,33.0,0.962,efficiency load
+2026-W10,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20517,371684.8,17.5,0.966,efficiency load
+2026-W10,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,25745,465431.3,17.5,0.968,efficiency load
+2026-W11,HP-512-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,4897,229710.0,44.0,0.938,efficiency load
+2026-W11,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,1017,53556.0,47.5,0.902,dual-source floor
+2026-W11,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,9154,397157.7,41.0,0.945,efficiency load
+2026-W11,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,1978,79930.0,37.5,0.928,dual-source floor
+2026-W11,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,7914,285003.1,34.5,0.958,efficiency load
+2026-W11,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,4215,162986.0,36.0,0.931,dual-source floor
+2026-W11,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,12647,433836.8,33.0,0.962,efficiency load
+2026-W11,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20574,372717.4,17.5,0.966,efficiency load
+2026-W11,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,25685,464346.6,17.5,0.968,efficiency load
+2026-W12,HP-512-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,6122,287172.7,44.0,0.938,efficiency load
+2026-W12,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,931,49027.2,47.5,0.902,dual-source floor
+2026-W12,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,8384,363750.3,41.0,0.945,efficiency load
+2026-W12,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,1881,76010.2,37.5,0.928,dual-source floor
+2026-W12,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,7528,271102.3,34.5,0.958,efficiency load
+2026-W12,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,4305,166466.2,36.0,0.931,dual-source floor
+2026-W12,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,12917,443098.8,33.0,0.962,efficiency load
+2026-W12,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20656,374202.9,17.5,0.966,efficiency load
+2026-W12,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,25733,465214.4,17.5,0.968,efficiency load
+2026-W13,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,1306,68774.9,47.5,0.902,dual-source floor
+2026-W13,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,11763,510352.4,41.0,0.945,efficiency load
+2026-W13,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,2074,83809.3,37.5,0.928,dual-source floor
+2026-W13,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,8296,298759.9,34.5,0.958,efficiency load
+2026-W13,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,4280,165499.5,36.0,0.931,dual-source floor
+2026-W13,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,12843,440560.3,33.0,0.962,efficiency load
+2026-W13,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20104,364202.9,17.5,0.966,efficiency load
+2026-W13,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,25622,463207.6,17.5,0.968,efficiency load
+2026-W14,HP-512-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,12939,606946.7,44.0,0.938,efficiency load
+2026-W14,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,568,29911.3,47.5,0.902,dual-source floor
+2026-W14,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,5114,221877.2,41.0,0.945,efficiency load
+2026-W14,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,2001,80859.4,37.5,0.928,dual-source floor
+2026-W14,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,8004,288244.3,34.5,0.958,efficiency load
+2026-W14,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,4062,157069.8,36.0,0.931,dual-source floor
+2026-W14,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,8742,299881.5,33.0,0.962,efficiency load
+2026-W14,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,3444,133172.9,36.0,0.931,efficiency load
+2026-W14,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20507,371503.6,17.5,0.966,efficiency load
+2026-W14,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,24397,441061.5,17.5,0.968,efficiency load
+2026-W15,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,1974,103952.3,47.5,0.902,dual-source floor
+2026-W15,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,17773,771103.7,41.0,0.945,efficiency load
+2026-W15,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,5062,195737.9,36.0,0.931,dual-source floor
+2026-W15,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,15189,521036.4,33.0,0.962,efficiency load
+2026-W15,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,473,19113.7,37.5,0.928,dual-source floor
+2026-W15,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,1895,68243.7,34.5,0.958,efficiency load
+2026-W15,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,20309,367916.7,17.5,0.966,efficiency load
+2026-W15,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,23909,432239.2,17.5,0.968,efficiency load
+2026-W16,HP-512-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,17240,808699.4,44.0,0.938,efficiency load
+2026-W16,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,332,17483.4,47.5,0.902,dual-source floor
+2026-W16,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,2996,129985.2,41.0,0.945,efficiency load
+2026-W16,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,3976,160668.1,37.5,0.928,dual-source floor
+2026-W16,HA-256-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,13280,478246.3,34.5,0.958,efficiency load
+2026-W16,HA-256-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,2624,106034.5,37.5,0.928,efficiency load
+2026-W16,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,482,18638.0,36.0,0.931,dual-source floor
+2026-W16,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,1448,55991.4,36.0,0.931,efficiency load
+2026-W16,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,19819,359039.9,17.5,0.966,efficiency load
+2026-W16,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,24445,441929.2,17.5,0.968,efficiency load
+2026-W17,HP-256-BLK,OEM-102,Vidhata Electronics,Sriperumbudur,2146,113010.0,47.5,0.902,dual-source floor
+2026-W17,HP-256-BLK,OEM-101,Zhengcheng Precision,Zhengzhou,19317,838092.1,41.0,0.945,efficiency load
+2026-W17,HA-128-SLV,OEM-102,Vidhata Electronics,Sriperumbudur,5422,209658.4,36.0,0.931,dual-source floor
+2026-W17,HA-128-SLV,OEM-101,Zhengcheng Precision,Zhengzhou,16266,557981.3,33.0,0.962,efficiency load
+2026-W17,OB2-BLK,OEM-103,Ben Cat Assembly,Binh Duong,18877,341974.6,17.5,0.966,efficiency load
+2026-W17,OB2-WHT,OEM-103,Ben Cat Assembly,Binh Duong,24104,435764.5,17.5,0.968,efficiency load

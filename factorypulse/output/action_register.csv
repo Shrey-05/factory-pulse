@@ -1,0 +1,15 @@
+type,subject,detail,action,severity,id
+Production plan,Horizon coverage,"Plan covers 92.9% of demand against a 95% target; 53,310 units of backlog carried out of the horizon.",Escalate the constrained commodities and re-cut the input plan,HIGH,ACT-01
+Commit risk,Halo Pro,"Planned build covers 89.8% of hard channel commitments; $38,470,336 at risk.",Re-phase the channel commitment or pull in component supply,HIGH,ACT-02
+Second source,HP-512-BLK,HP-512-BLK is qualified at OEM-101 only. A line-down event at that site stops the SKU outright.,Open a second-source qualification build for HP-512-BLK,HIGH,ACT-03
+Second source,OB2-BLK,OB2-BLK is qualified at OEM-103 only. A line-down event at that site stops the SKU outright.,Open a second-source qualification build for OB2-BLK,HIGH,ACT-04
+Second source,OB2-WHT,OB2-WHT is qualified at OEM-103 only. A line-down event at that site stops the SKU outright.,Open a second-source qualification build for OB2-WHT,HIGH,ACT-05
+Capacity,Zhengcheng Precision (Zhengzhou),"Average load 95%, peaking at 100% in 2026-W14. Nothing left for recovery or upside.",Add a shift or shift mix to a lower-loaded qualified site,HIGH,ACT-06
+Quality,Vidhata Electronics (Sriperumbudur),"FPY 90.6% against a 95% target, 94,414 DPPM.",Hold weekly yield reviews until FPY clears target for 3 weeks,HIGH,ACT-07
+Supply chain design,SOC-A19,single qualified source; 84-day lead time; lead time exceeds the planning horizon; all volume in TW; constrained the plan in 9 SKU-weeks,Qualify a second supplier for SOC-A19; until then hold 2 weeks of buffer,HIGH,ACT-08
+Supply chain design,DISP-5P8,single qualified source; all volume in CN; constrained the plan in 1 SKU-weeks,Qualify a second supplier for DISP-5P8; until then hold 2 weeks of buffer,HIGH,ACT-09
+Delivery,Network OTIF,OTIF 81.2% against a 95% target across 80 shipment lines; 15 late.,Root-cause the late lines by site and rebuild the ship calendar,HIGH,ACT-10
+Launch readiness,Halo Pro - PVT,17 open exit criteria at PVT; PVT build at 39% of planned quantity; 14 day schedule slip carried into the gate; FPY 92.2% against a 93.0% gate requirement,Hold a gate review before 2026-05-04; exposure is 14 days,MEDIUM,ACT-11
+Launch readiness,Halo Air - MP-Dual,8 open exit criteria at MP-Dual; MP-Dual build at 52% of planned quantity; 28 day schedule slip carried into the gate; FPY 93.4% against a 95.0% gate requirement,Hold a gate review before 2026-03-16; exposure is 28 days,MEDIUM,ACT-12
+Qualification,Vidhata Electronics (Sriperumbudur),Only 29% loaded. Skills and tooling decay when a qualified line sits idle.,Hold the dual-source volume floor and add one SKU qualification,MEDIUM,ACT-13
+Supply chain design,Region CN,66% of committed component volume sits in one region.,Build a regional contingency plan for the top two commodities,MEDIUM,ACT-14

@@ -1,0 +1,7 @@
+sku,program,product_family,lifecycle_phase,launch_date,target_fpy,std_cost_usd
+HP-256-BLK,Halo Pro,Halo,NPI,2026-05-04,0.93,412.0
+HP-512-BLK,Halo Pro,Halo,NPI,2026-05-04,0.93,468.0
+HA-128-SLV,Halo Air,Halo,Ramp,2026-03-16,0.95,268.0
+HA-256-SLV,Halo Air,Halo,Ramp,2026-03-16,0.95,296.0
+OB2-WHT,Orbit Buds 2,Orbit,Mature,2025-09-15,0.97,61.5
+OB2-BLK,Orbit Buds 2,Orbit,Mature,2025-09-15,0.97,61.5

@@ -1,0 +1,25 @@
+week,partner_id,partner_name,site,line_seconds_used,line_seconds_available,utilisation,units,idle_line_hours
+2026-W10,OEM-101,Zhengcheng Precision,Zhengzhou,1245719,1416960,0.8791,32268,47.6
+2026-W10,OEM-102,Vidhata Electronics,Sriperumbudur,282966,1104192,0.2563,6922,228.1
+2026-W10,OEM-103,Ben Cat Assembly,Binh Duong,837116,1010880,0.8281,46262,48.3
+2026-W11,OEM-101,Zhengcheng Precision,Zhengzhou,1345708,1416960,0.9497,34612,19.8
+2026-W11,OEM-102,Vidhata Electronics,Sriperumbudur,296472,1104192,0.2685,7210,224.4
+2026-W11,OEM-103,Ben Cat Assembly,Binh Duong,837064,1010880,0.8281,46259,48.3
+2026-W12,OEM-101,Zhengcheng Precision,Zhengzhou,1365124,1416960,0.9634,34951,14.4
+2026-W12,OEM-102,Vidhata Electronics,Sriperumbudur,291504,1104192,0.264,7117,225.7
+2026-W12,OEM-103,Ben Cat Assembly,Binh Duong,839417,1010880,0.8304,46389,47.6
+2026-W13,OEM-101,Zhengcheng Precision,Zhengzhou,1249673,1416960,0.8819,32902,46.5
+2026-W13,OEM-102,Vidhata Electronics,Sriperumbudur,318084,1104192,0.2881,7660,218.4
+2026-W13,OEM-103,Ben Cat Assembly,Binh Duong,827410,1010880,0.8185,45726,51.0
+2026-W14,OEM-101,Zhengcheng Precision,Zhengzhou,1416950,1416960,1.0,34799,0.0
+2026-W14,OEM-102,Vidhata Electronics,Sriperumbudur,401013,1104192,0.3632,10075,195.3
+2026-W14,OEM-103,Ben Cat Assembly,Binh Duong,812565,1010880,0.8038,44904,55.1
+2026-W15,OEM-101,Zhengcheng Precision,Zhengzhou,1360384,1416960,0.9601,34857,15.7
+2026-W15,OEM-102,Vidhata Electronics,Sriperumbudur,318804,1104192,0.2887,7509,218.2
+2026-W15,OEM-103,Ben Cat Assembly,Binh Duong,800156,1010880,0.7915,44218,58.5
+2026-W16,OEM-101,Zhengcheng Precision,Zhengzhou,1416931,1416960,1.0,33516,0.0
+2026-W16,OEM-102,Vidhata Electronics,Sriperumbudur,358815,1104192,0.325,8862,207.0
+2026-W16,OEM-103,Ben Cat Assembly,Binh Duong,800969,1010880,0.7923,44264,58.3
+2026-W17,OEM-101,Zhengcheng Precision,Zhengzhou,1396073,1416960,0.9853,35583,5.8
+2026-W17,OEM-102,Vidhata Electronics,Sriperumbudur,322668,1104192,0.2922,7568,217.1
+2026-W17,OEM-103,Ben Cat Assembly,Binh Duong,777739,1010880,0.7694,42981,64.8

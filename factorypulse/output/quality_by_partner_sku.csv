@@ -1,0 +1,11 @@
+partner_id,partner_name,sku,units_tested,units_failed,fpy,target_fpy,fpy_gap,dppm,top_defect,status
+OEM-102,Vidhata Electronics,HP-256-BLK,38840,4327,0.8886,0.93,-0.0414,111405,Speaker rattle,BELOW TARGET
+OEM-102,Vidhata Electronics,HA-256-SLV,40628,3542,0.9128,0.95,-0.0372,87181,Antenna tune fail,BELOW TARGET
+OEM-102,Vidhata Electronics,HA-128-SLV,41541,3556,0.9144,0.95,-0.0356,85602,Speaker rattle,BELOW TARGET
+OEM-103,Ben Cat Assembly,HA-128-SLV,40190,3082,0.9233,0.95,-0.0267,76685,Charge case hinge,BELOW TARGET
+OEM-103,Ben Cat Assembly,OB2-BLK,101912,3558,0.9651,0.97,-0.0049,34912,Acoustic seal leak,BELOW TARGET
+OEM-103,Ben Cat Assembly,OB2-WHT,119255,3751,0.9685,0.97,-0.0015,31453,Charge case hinge,BELOW TARGET
+OEM-101,Zhengcheng Precision,HP-512-BLK,41129,2632,0.936,0.93,0.006,63993,Camera focus drift,PASS
+OEM-101,Zhengcheng Precision,HA-256-SLV,42488,1745,0.9589,0.95,0.0089,41070,Enclosure cosmetic,PASS
+OEM-101,Zhengcheng Precision,HA-128-SLV,40640,1565,0.9615,0.95,0.0115,38508,Enclosure cosmetic,PASS
+OEM-101,Zhengcheng Precision,HP-256-BLK,41297,2362,0.9428,0.93,0.0128,57195,Display bonding void,PASS
